@@ -156,7 +156,7 @@ function money(n){return Math.round(n).toLocaleString('en-US')+' ر.س'}
 function net(){return state.cash+state.assets-state.debt}
 function save(){if(state)localStorage.setItem('rihlaMillionSave',JSON.stringify({state,used}))}
 function load(){try{let x=JSON.parse(localStorage.getItem('rihlaMillionSave'));if(x&&x.state){state=x.state;used=x.used||[];state.month=state.month||1;state.flags=state.flags||{};state.pendingEvents=state.pendingEvents||[];state.history=state.history||[];state.relationships=state.relationships||0;state.employment=!!state.employment||state.start==='employee';state.recurringCustomer=!!state.recurringCustomer;state.trained=!!state.trained;return true}}catch(e){}return false}
-function begin(){let name=$('playerName').value.trim();if(!name){$('playerName').focus();return}let base=starts[start];state={name,gender,start,specialty:specialties[start]?$('specialty').value:'',day:1,month:1,cash:base.cash,health:base.health,mood:base.mood,skill:base.skill,reputation:base.reputation,debt:base.debt,assets:base.assets,job:base.job,housing:base.housing,eventsDone:0,relationships:0,employment:start==='employee',recurringCustomer:false,trained:false,flags:{},pendingEvents:[],history:[]};used=[];if(start==='homeless')state.housing='لا يوجد';$('setup').classList.add('hidden');$('ending').classList.add('hidden');$('game').classList.remove('hidden');nextEvent();save()}
+function begin(){let name=$('playerName').value.trim();if(!name){$('playerName').focus();return}let base=starts[start];state={name,gender,start,specialty:specialties[start]?$('specialty').value:'',day:1,month:1,cash:base.cash,health:base.health,mood:base.mood,skill:base.skill,reputation:base.reputation,debt:base.debt,assets:base.assets,job:base.job,housing:base.housing,eventsDone:0,relationships:0,employment:start==='employee',recurringCustomer:false,trained:false,flags:{},pendingEvents:[],history:[],lastEventId:null,nextEventId:{homeless:'street',jobseeker:'interview',employee:'employee',craft:'craft',business:'business',student:'study',investor:'invest'}[start]};used=[];if(start==='homeless')state.housing='لا يوجد';$('setup').classList.add('hidden');$('ending').classList.add('hidden');$('game').classList.remove('hidden');nextEvent();save()}
 const decisionRoutes={
 street:['shelter','oddjob','health','network'],
 shelter:['training','oddjob','health','network'],
@@ -188,16 +188,15 @@ function chooseEvent(){
  state.nextEventId=null;
  if(target&&eligible(target)&&(!used.includes(target)||['health','network','family','debt','chance'].includes(target))){
   if(!['health','network','family','debt','chance'].includes(target))used.push(target);
+  state.lastEventId=target;
   return eligible(target);
  }
- let pool=events.filter(e=>e.starts.includes(state.start)&&!used.includes(e.id));
- if(!pool.length){
-  used=used.filter(id=>!['health','network','family','debt','chance'].includes(id));
-  pool=events.filter(e=>e.starts.includes(state.start)&&!used.includes(e.id));
- }
- if(!pool.length)pool=events.filter(e=>e.starts.includes(state.start));
- const next=pool.find(e=>['health','network','family','debt','chance'].includes(e.id))||pool[0];
- if(!used.includes(next.id)&&!['health','network','family','debt','chance'].includes(next.id))used.push(next.id);
+ const recurring=['health','network','family','debt','chance'];
+ let pool=events.filter(e=>e.starts.includes(state.start)&&!used.includes(e.id)&&!recurring.includes(e.id));
+ if(pool.length){const next=pool[0];used.push(next.id);state.lastEventId=next.id;return next;}
+ const repeatPool=events.filter(e=>e.starts.includes(state.start)&&recurring.includes(e.id));
+ const next=repeatPool.find(e=>e.id!==state.lastEventId)||repeatPool[0];
+ state.lastEventId=next?next.id:null;
  return next;
 }
 function nextEvent(){if(net()>=1000000){finish(true);return}if(state.health<=0){state.health=1;state.mood=Math.max(0,state.mood-8);state.cash=Math.max(0,state.cash-80);state.flags.recoveryNeeded=true;}current=chooseEvent();$('feedback').classList.add('hidden');$('afterActions').classList.add('hidden');$('options').classList.remove('hidden');$('scene').textContent=current.emoji;$('eventTag').textContent=current.tag;$('eventTitle').textContent=current.title;$('eventText').textContent=current.text;$('options').innerHTML='';current.opts.forEach((o,i)=>{let b=document.createElement('button');b.className='option';b.innerHTML='<em>'+(i+1)+'</em>'+o[0];b.onclick=()=>pick(i);$('options').appendChild(b)});render()}
