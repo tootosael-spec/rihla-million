@@ -117,6 +117,37 @@ const events=[
 ['تبحث عن شريك يكمل مهاراتك',{reputation:6,mood:4},'بدأت نقاشاً مع شخص يمتلك خبرة مكملة.'],
 ['تؤجل حتى تجمع معلومات أكثر',{skill:4},'تعلمت عن السوق قبل الالتزام.'],
 ['تبدأ فوراً على نطاق واسع',{cash:-600,debt:200,assets:300},'بدأت بقوة، لكنك تحملت تكاليف ومخاطر كبيرة.']]}
+ ,
+{ id:'oddjob',starts:['homeless','jobseeker'],emoji:'🧹',tag:'أول دخل',title:'عمل مؤقت في الصباح',text:'وجدت عملاً مؤقتاً في تحميل البضائع وتنظيف المكان. صاحب العمل لا يعرفك بعد، وهذه فرصتك لتثبت التزامك. ماذا تفعل؟',opts:[
+['تنجز العمل بإتقان وتطلب فرصة مستمرة',{cash:110,skill:3,reputation:7},'لاحظ صاحب العمل جديتك، وعرض عليك العودة عند وجود عمل.'],
+['تطلب أجرك كاملاً قبل المغادرة',{cash:80,reputation:2},'استلمت أجرك المتفق عليه وحافظت على حقك.'],
+['تتعلم طريقة أسرع وأكثر أماناً',{skill:6,health:2},'اكتسبت خبرة عملية ستفيدك في أعمال قادمة.'],
+['تستخدم جزءاً من الأجر لتأمين احتياج أساسي',{cash:35,mood:5,health:3},'وفرت لنفسك طعاماً واحتياجاً ضرورياً لبقية اليوم.']]},
+{ id:'training',starts:['homeless','jobseeker','craft','student'],emoji:'🧰',tag:'بناء المهارة',title:'باب لتعلم مهنة',text:'أمامك فرصة لتعلم مهارة عملية من شخص خبير. لن تصبح محترفاً في يوم واحد، لكن البداية قد تفتح لك دخلاً أفضل.',opts:[
+['تلتزم بالتدريب عدة أسابيع',{skill:10,health:-2,mood:3},'أنهيت مرحلة تدريب أولى وأصبحت قادراً على تنفيذ مهام بسيطة.'],
+['تتفق على تدريب مقابل العمل',{skill:6,cash:45,reputation:3},'تعلمت وأخذت مقابلاً بسيطاً عن الأعمال التي أنجزتها.'],
+['تبحث عن دورة مجانية مناسبة',{skill:5,cash:-10},'وجدت مسار تعلم مجاني وبدأت تطبيق أول درس.'],
+['تؤجل التدريب حتى تستقر ظروفك',{mood:2},'احتفظت بوقتك الآن، لكن اكتساب المهارة تأجل.']]},
+{ id:'job_offer',starts:['homeless','jobseeker','employee'],emoji:'📄',tag:'تطور مهني',title:'عرض عمل بشروط واضحة',text:'تواصل معك صاحب عمل بعد أن سمع عن جديتك. العرض يتضمن أجراً ثابتاً، لكنه يحتاج إلى التزام ومواعيد دقيقة.',opts:[
+['تقبل الوظيفة وتلتزم بالمواعيد',{cash:260,skill:3,reputation:7},'بدأت عملاً منتظماً، وأصبحت لديك فرصة لبناء سجل مهني.'],
+['تتفاوض على ساعات تناسب ظروفك',{cash:170,reputation:5,mood:3},'اتفقتما على بداية مرنة مع مراجعة الأداء لاحقاً.'],
+['تطلب معرفة المهام والحقوق كتابةً',{skill:2,reputation:4},'وضحت التوقعات قبل البدء وتجنبت سوء الفهم.'],
+['ترفض لأن المجال لا يناسب هدفك',{mood:2,skill:2},'اخترت ألا تتسرع، وستبحث عن عمل أقرب لطموحك.']]},
+{ id:'customers',starts:['business','craft'],emoji:'🛍️',tag:'توسيع العملاء',title:'عميل يريد التعامل باستمرار',text:'أحد العملاء أعجب بجودة عملك، وعرض أن يطلب منك بشكل دوري. هذا قد يمنحك دخلاً ثابتاً، لكنه يحتاج إلى تنظيم والتزام.',opts:[
+['تقبل بعقد واضح وجدول تسليم',{cash:380,reputation:8,skill:3},'بدأت علاقة تجارية متكررة، وأصبحت توقعات الطرفين أوضح.'],
+['تقدم عينة صغيرة قبل الاتفاق',{cash:90,reputation:5,skill:4},'اختبر العميل جودة عملك ووافق على تجربة محدودة.'],
+['تطلب دفعة مقدمة لتغطية التكاليف',{cash:160,reputation:3},'حصلت على دفعة تقلل الضغط على سيولتك.'],
+['تعتذر حتى لا تتعهد بأكثر من طاقتك',{mood:2,health:2},'حافظت على جودة عملك وتجنبت التزاماً قد يرهقك.']]},
+{ id:'project',starts:['student','craft','jobseeker'],emoji:'🧪',tag:'تجربة عملية',title:'مشروع صغير يثبت قدراتك',text:'اقترح عليك مدرب أو معلم تنفيذ مشروع بسيط يعرض مهاراتك للناس. نجاحه قد يجلب لك عملاً أو فرصة تدريب.',opts:[
+['تنفذ المشروع وتنشر نتيجته',{skill:8,reputation:7,cash:-35},'أصبح لديك نموذج عملي تستطيع عرضه على أصحاب العمل والعملاء.'],
+['تعمل مع زميل لتقسيم المهام',{skill:5,reputation:5,mood:4},'أنجزتما المشروع وتعلمت التعاون وتقاسم المسؤولية.'],
+['تطلب ملاحظات خبير قبل الإكمال',{skill:6,reputation:3},'صححت أخطاء مبكرة ورفعت جودة العمل.'],
+['تختار مشروعاً أصغر يناسب وقتك',{skill:4,mood:3},'أنجزت خطوة واقعية بدلاً من التوقف أمام مشروع كبير.']]},
+{ id:'portfolio',starts:['investor','business'],emoji:'📊',tag:'قرار محسوب',title:'مراجعة الأرقام قبل التوسع',text:'أعددت ملخصاً للدخل والمصروفات والمخاطر. تظهر فرصة للنمو، لكن الأرقام تنبهك إلى نقاط تحتاج إلى معالجة.',opts:[
+['تتوسع تدريجياً من الأرباح',{assets:350,cash:-180,skill:5},'بدأت توسعاً محدوداً دون استنزاف كامل السيولة.'],
+['تحتفظ باحتياطي للطوارئ',{cash:120,skill:4,mood:3},'أصبحت أكثر استعداداً لمواجهة شهر ضعيف أو مصروف مفاجئ.'],
+['تستشير مختصاً قبل التوقيع',{skill:6,reputation:3,cash:-40},'حصلت على رأي مستقل كشف لك بعض المخاطر.'],
+['تؤجل التوسع حتى تتحسن المؤشرات',{mood:2,skill:3},'اخترت الانتظار بدلاً من المخاطرة في توقيت غير مناسب.']]}
 ];
 function setSelection(container,attr,value){document.querySelectorAll('#'+container+' .choice-card').forEach(b=>b.classList.toggle('selected',b.dataset[attr]===value))}
 $('genderChoices').addEventListener('click',e=>{let b=e.target.closest('button[data-gender]');if(!b)return;gender=b.dataset.gender;setSelection('genderChoices','gender',gender)});
@@ -127,14 +158,20 @@ function save(){if(state)localStorage.setItem('rihlaMillionSave',JSON.stringify(
 function load(){try{let x=JSON.parse(localStorage.getItem('rihlaMillionSave'));if(x&&x.state){state=x.state;used=x.used||[];return true}}catch(e){}return false}
 function begin(){let name=$('playerName').value.trim();if(!name){$('playerName').focus();return}let base=starts[start];state={name,gender,start,specialty:specialties[start]?$('specialty').value:'',day:1,cash:base.cash,health:base.health,mood:base.mood,skill:base.skill,reputation:base.reputation,debt:base.debt,assets:base.assets,job:base.job,housing:base.housing,eventsDone:0,relationships:0};used=[];if(start==='homeless')state.housing='لا يوجد';$('setup').classList.add('hidden');$('ending').classList.add('hidden');$('game').classList.remove('hidden');nextEvent();save()}
 const decisionRoutes={
-street:['shelter','health','network','chance'],
-shelter:['interview','health','debt','network'],
-interview:['chance','network','debt','health'],
-study:['chance','network','health','family'],
-employee:['chance','network','debt','health'],
-craft:['chance','network','debt','health'],
-business:['chance','debt','network','health'],
-invest:['chance','network','debt','health'],
+street:['shelter','oddjob','health','network'],
+shelter:['training','oddjob','health','network'],
+interview:['job_offer','training','debt','health'],
+study:['project','training','health','network'],
+employee:['job_offer','network','debt','health'],
+craft:['customers','training','debt','health'],
+business:['customers','portfolio','network','health'],
+invest:['portfolio','network','debt','health'],
+oddjob:['job_offer','training','health','network'],
+training:['project','job_offer','network','health'],
+job_offer:['training','network','debt','chance'],
+customers:['portfolio','training','network','debt'],
+project:['job_offer','customers','training','network'],
+portfolio:['customers','chance','debt','network'],
 health:['debt','network','family','chance'],
 network:['chance','family','health','debt'],
 family:['network','debt','health','chance'],
