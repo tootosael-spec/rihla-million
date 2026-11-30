@@ -3,30 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#101b20">
-  <meta name="description" content="قصة تفاعلية: قراراتك ترسم طريقك من الشارع إلى المليون.">
-  <title>من الشارع إلى المليون</title>
+  <meta name="theme-color" content="#10251f">
+  <meta name="description" content="محاكاة حياة واقعية؛ قراراتك تصنع طريقك من الشارع إلى المليون.">
+  <title>رحلة من الشارع إلى المليون</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <main class="app-shell">
-    <header class="top">
-      <div class="brand-mark" aria-hidden="true">✦</div>
-      <div><p class="eyebrow">قصة تفاعلية</p><h1>من الشارع إلى المليون</h1><p class="subtitle">كل قرار يفتح لك طريقاً جديداً</p></div>
-    </header>
-    <section id="stats" class="stats" aria-label="مؤشرات اللاعب"></section>
-    <section id="game" class="story-card" aria-live="polite">
-      <div id="stageMeta" class="stage-meta"></div>
-      <h2 id="stageTitle">رحلتك تبدأ الآن</h2>
-      <p id="storyText">...</p>
-      <div id="choices" class="choices"></div>
-      <p id="saveNote" class="save-note">يُحفظ تقدمك تلقائياً على هذا الجهاز</p>
-    </section>
-    <section id="ending" class="ending hidden" aria-live="polite"></section>
-    <footer><span>تجربة مجانية · تعمل دون اتصال بعد أول زيارة</span><button id="installBtn" class="install-btn hidden" type="button">تثبيت اللعبة</button></footer>
-  </main>
-  <script src="./app.js" defer></script>
+<main class="wrap">
+  <header class="brand">
+    <div class="mark">🧭</div>
+    <h1>رحلة من الشارع إلى المليون</h1>
+    <p>حياتك ليست اختياراً واحداً… كل قرار يفتح طريقاً جديداً.</p>
+  </header>
+
+  <section id="stats" class="stats-panel" aria-label="مؤشرات حياتك"></section>
+
+  <section id="game" class="panel story-panel" aria-live="polite">
+    <div class="topline"><span id="stageMeta">بداية الرحلة</span><span class="live-label">● محاكاة حياة</span></div>
+    <div class="scene" id="scene">🌅</div>
+    <span class="tag">موقف من حياتك</span>
+    <h2 id="stageTitle">رحلتك تبدأ الآن</h2>
+    <p id="storyText">...</p>
+    <div id="choices" class="options"></div>
+    <p id="saveNote" class="muted">يُحفظ تقدمك تلقائياً على هذا الجهاز.</p>
+  </section>
+
+  <section id="ending" class="panel ending hidden" aria-live="polite"></section>
+
+  <footer>
+    <span>اللعبة مجانية بالكامل · تقدمك محفوظ على جهازك</span>
+    <button id="installBtn" class="install-btn hidden" type="button">تثبيت اللعبة</button>
+  </footer>
+</main>
+<script src="./app.js" defer></script>
 </body>
 </html>
