@@ -16,7 +16,7 @@
       },
       {
         "text": "تتجه للسوق وتبحث عن عمل يومي",
-        "next": "market",
+        "next": "shelter",
         "effects": {
           "money": 0,
           "reputation": 1,
@@ -26,7 +26,7 @@
       },
       {
         "text": "تسأل أصحاب المتاجر عن فرصة وتعرض استعدادك للتعلم",
-        "next": "network",
+        "next": "shelter",
         "effects": {
           "money": 0,
           "reputation": 2,
@@ -36,7 +36,7 @@
       },
       {
         "text": "تجلس في مكان آمن وتكتب خطة لأول أسبوع",
-        "next": "training",
+        "next": "shelter",
         "effects": {
           "money": 0,
           "reputation": 1,
@@ -53,7 +53,7 @@
     "choices": [
       {
         "text": "تسجل في برنامج دعم وتبحث عن وظيفة صباحية",
-        "next": "training",
+        "next": "market",
         "effects": {
           "money": 0,
           "reputation": 3,
@@ -63,7 +63,7 @@
       },
       {
         "text": "تتطوع مقابل وجبة وتوصية من المشرف",
-        "next": "training",
+        "next": "market",
         "effects": {
           "money": 0,
           "reputation": 5,
@@ -73,7 +73,7 @@
       },
       {
         "text": "تطلب إحالة إلى ورشة تدريب مجانية",
-        "next": "training",
+        "next": "market",
         "effects": {
           "money": 0,
           "reputation": 3,
@@ -100,7 +100,7 @@
     "choices": [
       {
         "text": "تقبل اليوم وتأخذ ٧٠ ريالاً وتطلب فرصة متكررة",
-        "next": "skill",
+        "next": "network",
         "effects": {
           "money": 70,
           "reputation": 3,
@@ -110,7 +110,7 @@
       },
       {
         "text": "تتفق على يوم أطول مقابل ٩٠ ريالاً",
-        "next": "skill",
+        "next": "network",
         "effects": {
           "money": 90,
           "reputation": 2,
@@ -120,7 +120,7 @@
       },
       {
         "text": "تعمل نصف يوم مقابل ٤٠ ريالاً وتخصص الباقي للتدريب",
-        "next": "training",
+        "next": "network",
         "effects": {
           "money": 40,
           "reputation": 2,
@@ -130,7 +130,7 @@
       },
       {
         "text": "تطلب من التاجر أن يعلمك ترتيب المخزون والمبيعات",
-        "next": "training",
+        "next": "network",
         "effects": {
           "money": 0,
           "reputation": 3,
@@ -147,7 +147,7 @@
     "choices": [
       {
         "text": "تذهب للمقابلة وتطلب تجربة مدفوعة",
-        "next": "job",
+        "next": "training",
         "effects": {
           "money": 0,
           "reputation": 3,
@@ -157,7 +157,7 @@
       },
       {
         "text": "تعرض المساعدة لساعات محددة مقابل أجر وتوصية",
-        "next": "skill",
+        "next": "training",
         "effects": {
           "money": 35,
           "reputation": 4,
@@ -177,7 +177,7 @@
       },
       {
         "text": "تسأل ثلاثة متاجر عن احتياجاتها",
-        "next": "market",
+        "next": "training",
         "effects": {
           "money": 0,
           "reputation": 2,
@@ -204,7 +204,7 @@
       },
       {
         "text": "تتعلم إصلاحات منزلية بسيطة وتتدرب بإشراف",
-        "next": "service",
+        "next": "job",
         "effects": {
           "money": 0,
           "reputation": 4,
@@ -214,7 +214,7 @@
       },
       {
         "text": "تتعلم التصوير وتصميم منشورات للمتاجر بالهاتف",
-        "next": "service",
+        "next": "job",
         "effects": {
           "money": 0,
           "reputation": 4,
@@ -241,7 +241,7 @@
     "choices": [
       {
         "text": "تقبل وظيفة واضحة بأجر أسبوعي وتلتزم",
-        "next": "saving",
+        "next": "skill",
         "effects": {
           "money": 450,
           "reputation": 5,
@@ -251,7 +251,7 @@
       },
       {
         "text": "تطلب تعلم الجرد وإدارة المخزون",
-        "next": "skill2",
+        "next": "skill",
         "effects": {
           "money": 350,
           "reputation": 6,
@@ -261,7 +261,7 @@
       },
       {
         "text": "تتفاوض على أجر أعلى بعد إثبات جودة عملك",
-        "next": "saving",
+        "next": "skill",
         "effects": {
           "money": 550,
           "reputation": 4,
@@ -271,7 +271,7 @@
       },
       {
         "text": "تختار دواماً أقل لتبدأ خدمة جانبية",
-        "next": "service",
+        "next": "skill",
         "effects": {
           "money": 250,
           "reputation": 3,
@@ -288,7 +288,7 @@
     "choices": [
       {
         "text": "تتفق على جدول أسبوعي ثابت وتدخر ٢٠٪",
-        "next": "saving",
+        "next": "service",
         "effects": {
           "money": 500,
           "reputation": 4,
@@ -308,7 +308,7 @@
       },
       {
         "text": "تتعلم تشغيل الطلبات والتوصيل النظامي",
-        "next": "gig",
+        "next": "service",
         "effects": {
           "money": 400,
           "reputation": 3,
@@ -318,7 +318,7 @@
       },
       {
         "text": "تطلب ترقية لمساعد مشرف",
-        "next": "saving",
+        "next": "service",
         "effects": {
           "money": 600,
           "reputation": 6,
@@ -345,7 +345,7 @@
       },
       {
         "text": "تشتري أدوات مستعملة بعد التأكد من وجود طلب",
-        "next": "gig",
+        "next": "saving",
         "effects": {
           "money": -250,
           "reputation": 3,
@@ -365,7 +365,7 @@
       },
       {
         "text": "تطور مهارتك وتؤجل التوسع",
-        "next": "skill2",
+        "next": "saving",
         "effects": {
           "money": 150,
           "reputation": 4,
@@ -402,7 +402,7 @@
       },
       {
         "text": "تستثمر جزءاً صغيراً في أداة تزيد إنتاجيتك",
-        "next": "growth",
+        "next": "skill2",
         "effects": {
           "money": 500,
           "reputation": 3,
@@ -412,7 +412,7 @@
       },
       {
         "text": "تستمر في وظيفة مستقرة وتجمع رأس مال أكبر",
-        "next": "growth",
+        "next": "skill2",
         "effects": {
           "money": 1500,
           "reputation": 4,
@@ -429,7 +429,7 @@
     "choices": [
       {
         "text": "تحصل على تدريب موثق مجاني وتطلب عملاً أعلى أجراً",
-        "next": "growth",
+        "next": "gig",
         "effects": {
           "money": 1800,
           "reputation": 7,
@@ -439,7 +439,7 @@
       },
       {
         "text": "تبيع باقة خدمة شهرية لثلاثة عملاء",
-        "next": "growth",
+        "next": "gig",
         "effects": {
           "money": 2600,
           "reputation": 6,
@@ -449,7 +449,7 @@
       },
       {
         "text": "تتولى مسؤولية فريق صغير مقابل راتب أعلى",
-        "next": "growth",
+        "next": "gig",
         "effects": {
           "money": 2200,
           "reputation": 6,
@@ -459,7 +459,7 @@
       },
       {
         "text": "تعمل مستقلاً وتخصص وقتاً للتسويق",
-        "next": "growth",
+        "next": "gig",
         "effects": {
           "money": 2000,
           "reputation": 5,
