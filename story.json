@@ -619,7 +619,7 @@
         "text": "تفتح فرعاً أو منطقة خدمة بعد دراسة الطلب",
         "next": "assets",
         "effects": {
-          "money": 120000,
+          "money": 250000,
           "reputation": 9,
           "relationships": 5,
           "mentalHealth": -2
@@ -629,7 +629,7 @@
         "text": "تطور التشغيل وتزيد العملاء بعقود متكررة",
         "next": "assets",
         "effects": {
-          "money": 85000,
+          "money": 180000,
           "reputation": 8,
           "relationships": 5,
           "mentalHealth": 1
@@ -639,7 +639,7 @@
         "text": "تستثمر في معدات وأصول منتجة وتتابع عائدها",
         "next": "assets",
         "effects": {
-          "money": 65000,
+          "money": 120000,
           "reputation": 6,
           "relationships": 3,
           "mentalHealth": 2
@@ -649,7 +649,7 @@
         "text": "تحتفظ بالأرباح وتبني احتياطياً",
         "next": "assets",
         "effects": {
-          "money": 35000,
+          "money": 70000,
           "reputation": 5,
           "relationships": 2,
           "mentalHealth": 6
@@ -666,7 +666,7 @@
         "text": "توسع مدروس بعقود طويلة الأجل وفريق موثوق",
         "next": "final_decision",
         "effects": {
-          "money": 300000,
+          "money": 500000,
           "reputation": 10,
           "relationships": 6,
           "mentalHealth": -1
@@ -676,7 +676,7 @@
         "text": "تضيف خط خدمة مربحاً بعد اختبار سوقه",
         "next": "final_decision",
         "effects": {
-          "money": 180000,
+          "money": 300000,
           "reputation": 8,
           "relationships": 4,
           "mentalHealth": 2
@@ -686,7 +686,7 @@
         "text": "تستثمر الفائض في أصول متنوعة بعد فهم المخاطر",
         "next": "final_decision",
         "effects": {
-          "money": 120000,
+          "money": 200000,
           "reputation": 6,
           "relationships": 2,
           "mentalHealth": 4
@@ -696,7 +696,7 @@
         "text": "تثبت العمل وتخصص جزءاً للأمان والاستقرار",
         "next": "final_decision",
         "effects": {
-          "money": 60000,
+          "money": 100000,
           "reputation": 6,
           "relationships": 3,
           "mentalHealth": 7
@@ -713,7 +713,7 @@
         "text": "تنفذ عقداً كبيراً موثقاً وتحصّل مستحقاتك",
         "next": "ending_router",
         "effects": {
-          "money": 180000,
+          "money": 300000,
           "reputation": 8,
           "relationships": 4,
           "mentalHealth": 1
@@ -723,7 +723,7 @@
         "text": "تبيع جزءاً من أصل غير أساسي وتضيفه للمدخرات",
         "next": "ending_router",
         "effects": {
-          "money": 90000,
+          "money": 150000,
           "reputation": 3,
           "relationships": 1,
           "mentalHealth": 3
@@ -743,7 +743,7 @@
         "text": "تختار الاستقرار وتحتفظ بعمل مربح",
         "next": "ending_router",
         "effects": {
-          "money": 35000,
+          "money": 50000,
           "reputation": 5,
           "relationships": 3,
           "mentalHealth": 8
