@@ -127,19 +127,19 @@ function save(){if(state)localStorage.setItem('rihlaMillionSave',JSON.stringify(
 function load(){try{let x=JSON.parse(localStorage.getItem('rihlaMillionSave'));if(x&&x.state){state=x.state;used=x.used||[];return true}}catch(e){}return false}
 function begin(){let name=$('playerName').value.trim();if(!name){$('playerName').focus();return}let base=starts[start];state={name,gender,start,specialty:specialties[start]?$('specialty').value:'',day:1,cash:base.cash,health:base.health,mood:base.mood,skill:base.skill,reputation:base.reputation,debt:base.debt,assets:base.assets,job:base.job,housing:base.housing,eventsDone:0,relationships:0};used=[];if(start==='homeless')state.housing='لا يوجد';$('setup').classList.add('hidden');$('ending').classList.add('hidden');$('game').classList.remove('hidden');nextEvent();save()}
 const decisionRoutes={
-street:['shelter','interview','health','network'],
-shelter:['craft','interview','health','debt'],
-interview:['craft','network','debt','chance'],
+street:['shelter','health','network','chance'],
+shelter:['interview','health','debt','network'],
+interview:['chance','network','debt','health'],
 study:['chance','network','health','family'],
 employee:['chance','network','debt','health'],
-craft:['business','chance','network','debt'],
-business:['invest','chance','debt','network'],
-invest:['business','chance','network','debt'],
+craft:['chance','network','debt','health'],
+business:['chance','debt','network','health'],
+invest:['chance','network','debt','health'],
 health:['debt','network','family','chance'],
-network:['interview','chance','family','health'],
+network:['chance','family','health','debt'],
 family:['network','debt','health','chance'],
 debt:['chance','network','health','family'],
-chance:['craft','business','invest','network']
+chance:['network','health','debt','family']
 };
 const eventDays={street:1,shelter:1,interview:2,study:2,employee:5,craft:2,business:3,invest:3,health:1,network:1,family:1,debt:2,chance:2};
 function chooseEvent(){
