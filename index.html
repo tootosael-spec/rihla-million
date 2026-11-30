@@ -1,215 +1,32 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10251f"><meta name="description" content="محاكاة حياة تفاعلية: قراراتك تصنع طريقك من البداية إلى المليون.">
-<title>رحلة من الشارع إلى المليون</title>
-<style>
-:root{color-scheme:dark;--bg:#0b1714;--panel:#14241f;--panel2:#1b3029;--gold:#e9bd62;--muted:#a9b9b1;--line:#294238;--green:#79c69b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a382d 0,#0b1714 55%);color:#f4f5ed;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(760px,100%);margin:auto;padding:18px 14px 42px}.brand{text-align:center;padding:14px 0 20px}.brand .mark{font-size:34px}.brand h1{font-size:clamp(23px,6vw,34px);margin:5px 0;color:var(--gold)}.brand p{color:var(--muted);margin:0;font-size:14px}.panel{background:linear-gradient(145deg,#172a23,#101e19);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 18px 55px #0005;margin:12px 0}.section-title{font-size:19px;margin:0 0 12px}.field{margin:12px 0}.field label{display:block;color:#d8e2db;font-size:14px;margin-bottom:7px}.field input,.field select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #3a574a;background:#0c1914;color:white;outline:none}.choices-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice-card{border:1px solid #355144;border-radius:15px;padding:13px;background:#102019;color:#eaf0e9;text-align:right;min-height:88px}.choice-card.selected{border:2px solid var(--gold);background:#2b2a1d}.choice-card strong{display:block;margin-bottom:4px}.choice-card small{color:var(--muted);line-height:1.5}.primary,.secondary{border:0;border-radius:13px;padding:14px 18px;font-weight:800;width:100%;margin-top:12px}.primary{background:linear-gradient(90deg,#d9a94d,#f0cf7b);color:#18231d}.secondary{background:#243b31;color:#e8f1e9;border:1px solid #476354}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#0d1b16;border:1px solid var(--line);padding:10px;border-radius:13px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{font-size:18px;color:var(--gold)}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin-bottom:12px}.scene{font-size:48px;text-align:center;padding:14px 0 4px}.tag{display:inline-block;border:1px solid #526c5c;color:#c8d8cc;border-radius:99px;padding:4px 10px;font-size:11px;margin-bottom:8px}.story h2{margin:4px 0 10px;font-size:22px}.story p{color:#d3ded6;line-height:1.9;margin:0}.options{display:grid;gap:9px;margin-top:17px}.option{background:#1a3027;border:1px solid #3b5a49;color:#f3f5ee;text-align:right;padding:14px;border-radius:14px;line-height:1.6}.option:active{transform:scale(.99);background:#294638}.option em{color:var(--gold);font-style:normal;font-weight:800;margin-left:7px}.feedback{margin-top:13px;padding:13px;border-radius:13px;background:#24382e;color:#dce9df;line-height:1.7}.actions{display:flex;gap:8px}.actions button{flex:1}.muted{color:var(--muted);font-size:12px;text-align:center;margin-top:14px}.bar{height:7px;background:#263b31;border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--green);width:0}.ending{text-align:center;padding:22px 10px}.ending .emoji{font-size:60px}.ending h2{color:var(--gold)}@media(max-width:390px){.stats{grid-template-columns:repeat(2,1fr)}.choices-grid{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101b20">
+  <meta name="description" content="قصة تفاعلية: قراراتك ترسم طريقك من الشارع إلى المليون.">
+  <title>من الشارع إلى المليون</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
 </head>
-<body><main class="wrap">
-<header class="brand"><div class="mark">🧭</div><h1>رحلة من الشارع إلى المليون</h1><p>حياتك ليست اختياراً واحداً… كل قرار يفتح طريقاً جديداً.</p></header>
-<section id="setup" class="panel">
-<h2 class="section-title">ابدأ رحلتك</h2>
-<div class="field"><label for="playerName">ما الاسم الذي تريد أن تستخدمه؟</label><input id="playerName" maxlength="24" placeholder="اكتب اسمك"></div>
-<div class="field"><label>اختر الجنس</label><div class="choices-grid" id="genderChoices"><button class="choice-card selected" data-gender="ذكر"><strong>👨 ذكر</strong><small>شخصية رجل</small></button><button class="choice-card" data-gender="أنثى"><strong>👩 أنثى</strong><small>شخصية امرأة</small></button></div></div>
-<div class="field"><label>من أين تبدأ حياتك؟</label><div class="choices-grid" id="startChoices">
-<button class="choice-card selected" data-start="homeless"><strong>🛣️ متشرد</strong><small>بلا مال أو سكن أو عمل — تحدٍ صعب.</small></button>
-<button class="choice-card" data-start="jobseeker"><strong>🔎 باحث عن وظيفة</strong><small>سكن مؤقت وتبحث عن فرصة.</small></button>
-<button class="choice-card" data-start="employee"><strong>💼 موظف</strong><small>وظيفة وراتب وبداية مستقرة.</small></button>
-<button class="choice-card" data-start="craft"><strong>🧰 صاحب حرفة</strong><small>تملك مهارة تستطيع تحويلها لدخل.</small></button>
-<button class="choice-card" data-start="business"><strong>🏪 صاحب مشروع صغير</strong><small>مشروع قائم يحتاج إلى قرارات.</small></button>
-<button class="choice-card" data-start="student"><strong>🎓 طالب</strong><small>تتعلم وتبني مستقبلك.</small></button>
-<button class="choice-card" data-start="investor"><strong>📈 مستثمر</strong><small>رأس مال ومخاطر وفرص.</small></button></div></div>
-<div class="field hidden" id="specialtyField"><label id="specialtyLabel">اختر المجال</label><select id="specialty"></select></div>
-<button class="primary" id="startBtn">ابدأ حياتي ←</button><p class="muted">اللعبة مجانية بالكامل — تقدمك محفوظ على هذا الجهاز.</p>
-</section>
-<section id="game" class="hidden">
-<div class="panel"><div class="topline"><span id="dayLabel">اليوم 1</span><span id="stageLabel">بداية الرحلة</span></div><div class="stats" id="stats"></div><div class="bar"><i id="wealthBar"></i></div><div class="topline"><span>التقدم نحو المحطة التالية</span><b id="wealthText">0 / 1,000,000 ر.س</b></div></div>
-<div class="panel story"><div class="scene" id="scene">🌅</div><span class="tag" id="eventTag">حدث جديد</span><h2 id="eventTitle"></h2><p id="eventText"></p><div class="options" id="options"></div><div id="feedback" class="feedback hidden"></div><div class="actions hidden" id="afterActions"><button class="primary" id="continueBtn">تابع الرحلة ←</button><button class="secondary" id="saveBtn">حفظ</button></div></div>
-<div class="actions"><button class="secondary" id="restartBtn">بدء رحلة جديدة</button><button class="secondary" id="saveNowBtn">حفظ التقدم</button></div>
-</section>
-
-</main>
-<script>
-const $=id=>document.getElementById(id);
-let gender='ذكر',start='homeless',state=null,current=null,used=[];
-const specialties={
-craft:['كهرباء وصيانة','نجارة','طبخ','ميكانيكا','خياطة','تصميم وتقنية','تجارة ومبيعات','خدمات منزلية'],
-business:['بقالة','عربة طعام','متجر إلكتروني','ورشة','مغسلة','خدمات منزلية'],
-student:['إدارة وأعمال','تقنية وبرمجة','طب وصحة','هندسة','تصميم وإعلام','حرفة مهنية'],
-investor:['تجارة التجزئة','عقار','تقنية','مطاعم وأغذية','خدمات']
-};
-const starts={
-homeless:{cash:0,health:58,mood:38,skill:8,reputation:0,debt:0,assets:0,job:'لا يوجد',housing:'لا يوجد'},
-jobseeker:{cash:180,health:76,mood:55,skill:12,reputation:2,debt:0,assets:0,job:'باحث عن عمل',housing:'سكن مؤقت'},
-employee:{cash:1800,health:82,mood:64,skill:24,reputation:8,debt:0,assets:0,job:'موظف',housing:'إيجار'},
-craft:{cash:650,health:78,mood:62,skill:38,reputation:8,debt:0,assets:0,job:'مستقل',housing:'إيجار'},
-business:{cash:2200,health:76,mood:66,skill:32,reputation:12,debt:500,assets:1200,job:'صاحب مشروع',housing:'إيجار'},
-student:{cash:250,health:84,mood:70,skill:16,reputation:4,debt:0,assets:0,job:'طالب',housing:'مع الأسرة'},
-investor:{cash:12000,health:82,mood:68,skill:35,reputation:15,debt:0,assets:5000,job:'مستثمر',housing:'مستقر'}
-};
-const events=[
-{ id:'street',starts:['homeless'],emoji:'🌧️',tag:'اختبار البقاء',title:'ليلة باردة',text:'حلّ المساء وأنت بلا مأوى. جسدك متعب، وأمامك خيارات قليلة لهذه الليلة. كيف تتصرف؟',opts:[
-['تبحث عن مأوى خيري آمن',{health:9,mood:8},'وجدت مكاناً آمناً وقضيت الليل بسلام.'],
-['تطلب عملاً مؤقتاً مقابل وجبة',{cash:35,skill:2,mood:3},'ساعدت في نقل بعض الصناديق وحصلت على وجبة ومبلغ بسيط.'],
-['تنام في مكان عام منعزل',{health:-8,mood:-5},'لم تدفع شيئاً، لكن البرد والإرهاق أثّرا عليك.'],
-['تطلب المساعدة من المارة',{cash:18,mood:-2},'حصلت على مساعدة بسيطة؛ لم تكن سهلة عليك، لكنها أبقتك صامداً.']]},
-{ id:'shelter',starts:['homeless'],emoji:'🤝',tag:'علاقة جديدة',title:'شخص يعرض عليك فرصة',text:'التقيت برجل يعمل في ورشة. لاحظ تعبك وقال إنه قد يوفر لك فرصة إذا أثبت جديتك. ماذا تختار؟',opts:[
-['تذهب معه وتتعلم في الورشة',{skill:8,reputation:5,health:-2},'بدأت تتعلم مهنة، وصار لديك شخص يعرف قدراتك.'],
-['تطلب أجراً يومياً قبل البدء',{cash:70,reputation:1},'وافق على تجربة قصيرة بأجر محدود.'],
-['تسأله عن سكن أو مأوى أولاً',{mood:5,health:5},'دلّك على جهة مساعدة قريبة.'],
-['ترفض وتبحث عن فرصة أخرى',{skill:1,mood:2},'حافظت على قرارك، لكن الفرصة الحالية ضاعت.']]},
-{ id:'interview',starts:['jobseeker','homeless'],emoji:'🧑‍💼',tag:'فرصة عمل',title:'مقابلة عمل',text:'أعلنت ورشة قريبة عن حاجتها لمساعد. وصلت إلى المقابلة، وصاحب العمل يسألك عما تستطيع تقديمه.',opts:[
-['تتحدث بصراحة عن ظروفك واستعدادك للتعلم',{reputation:7,skill:3,mood:5},'أعجبته صراحتك وعرض عليك تجربة مدفوعة.'],
-['تستعرض مهاراتك العملية',{skill:6,reputation:5},'قدمت مثالاً عملياً جيداً، وطلب منك العودة غداً.'],
-['تطلب راتباً أعلى من البداية',{mood:2},'اعتذر لأن ميزانيته لا تسمح حالياً.'],
-['تقبل فترة تجربة قصيرة بشروط واضحة',{cash:90,reputation:4,skill:2},'بدأت تجربة العمل بمقابل متواضع وواضح.']]},
-{ id:'study',starts:['student'],emoji:'📚',tag:'قرار مستقبلي',title:'كيف تستثمر وقتك؟',text:'زملاؤك يتجهون إلى أنشطة مختلفة. لديك وقت محدود وميزانية صغيرة، ويمكنك بناء مهارة تفتح لك أبواباً لاحقاً.',opts:[
-['تتعلم مهارة مطلوبة عبر مصادر مجانية',{skill:9,mood:3,cash:-20},'أنهيت درساً ومشروعاً تطبيقياً صغيراً.'],
-['تعمل جزئياً لتغطية مصروفك',{cash:180,health:-4,skill:2},'حصلت على دخل، لكن وقت الدراسة أصبح أضيق.'],
-['تشارك في نشاط تطوعي مهني',{reputation:8,skill:3,mood:5},'تعرفت على أشخاص قد يساعدونك مستقبلاً.'],
-['تركز على الدراسة والاختبارات',{skill:5,mood:2},'تحسن مستواك وأصبحت أقرب إلى هدفك الدراسي.']]},
-{ id:'employee',starts:['employee'],emoji:'📊',tag:'مسار مهني',title:'عرض من شركة أخرى',text:'وصلك عرض لوظيفة جديدة براتب أعلى قليلاً، لكنها تتطلب ساعات أطول وانتقالاً يومياً. مديرك الحالي لمح أيضاً إلى احتمال ترقيتك.',opts:[
-['تقبل العرض الجديد',{cash:500,skill:3,health:-7},'انتقلت إلى وظيفة أفضل دخلاً، لكن ضغط العمل زاد.'],
-['تتفاوض مع مديرك الحالي',{cash:250,reputation:5,mood:5},'حصلت على زيادة صغيرة ووعد بمراجعة منصبك.'],
-['تطلب وقتاً لدراسة العرض',{skill:2,mood:3},'قارنت المزايا والتكاليف قبل اتخاذ قرارك.'],
-['ترفض وتبدأ تطوير مهارة جديدة',{skill:8,cash:-80},'استثمرت في نفسك بدلاً من تغيير الوظيفة الآن.']]},
-{ id:'craft',starts:['craft'],emoji:'🛠️',tag:'تطوير الحرفة',title:'عميل يطلب عملاً أكبر',text:'عميل جديد يريد منك تنفيذ طلب أكبر من أعمالك المعتادة. المبلغ جيد، لكن الموعد ضيق.',opts:[
-['تقبل العمل وتستعين بمساعد',{cash:420,skill:5,reputation:7,health:-5},'أنجزتما العمل في الموعد ورضي العميل.'],
-['تقبل وحدك وتطلب مهلة مناسبة',{cash:330,skill:7,reputation:4,health:-3},'أنجزت العمل بنفسك وتعلمت من التجربة.'],
-['ترفض لأن المخاطرة عالية',{mood:2},'حميت سمعتك من احتمال التأخير، لكنك فوت الدخل.'],
-['تفاوض على دفعة مقدمة',{cash:180,reputation:3},'وافق العميل على دفعة مقدمة وبدأت العمل بأمان أكبر.']]},
-{ id:'business',starts:['business'],emoji:'🏪',tag:'قرار تجاري',title:'المبيعات تراجعت',text:'لاحظت أن الزبائن قلّوا هذا الأسبوع. لديك مبلغ محدود، ويمكنك تغيّر طريقة عرض المنتجات أو التوسع أو الاستماع للعملاء.',opts:[
-['تسأل العملاء وتفهم احتياجهم',{skill:5,reputation:8,mood:3},'عرفت أن بعض المنتجات الأساسية غير متوفرة.'],
-['تطلق عرضاً محدوداً ومدروساً',{cash:-180,reputation:4,assets:250},'جذب العرض زبائن جدد، وارتفعت حركة البيع.'],
-['تشتري مخزوناً إضافياً دون دراسة',{cash:-650,debt:250,assets:180},'امتلأت الرفوف، لكن جزءاً من المال تجمد في المخزون.'],
-['تخفض المصاريف وتراجع الحسابات',{cash:120,skill:3,mood:-2},'أوقفت الهدر وحسنت إدارة المصروفات.']]},
-{ id:'invest',starts:['investor'],emoji:'📈',tag:'قرار استثماري',title:'فرصة استثمار',text:'عرض عليك شريك الدخول في مشروع جديد. الأرقام تبدو مشجعة، لكن لا توجد ضمانات للربح.',opts:[
-['تطلب دراسة جدوى وعقداً واضحاً',{skill:6,reputation:4},'اكتشفت تفاصيل مهمة قبل المخاطرة.'],
-['تستثمر جزءاً صغيراً للتجربة',{cash:-900,assets:500,skill:3},'دخلت بحصة محدودة وتعلمت من السوق.'],
-['تستثمر معظم السيولة فوراً',{cash:-4200,assets:1800,mood:3},'أصبحت مرتبطاً بالمشروع بدرجة كبيرة ومخاطرتك أعلى.'],
-['تعتذر وتبحث عن فرصة أخرى',{cash:0,mood:2},'احتفظت بسيولتك وانتظرت فرصة أوضح.']]},
-{ id:'health',starts:['homeless','jobseeker','employee','craft','business','student','investor'],emoji:'🩺',tag:'الصحة والحياة',title:'إشارة من جسدك',text:'تشعر بإرهاق متكرر. تجاهل صحتك قد يكلّفك أكثر لاحقاً، لكن لديك التزامات مالية وعملية.',opts:[
-['تخصص وقتاً للراحة والنوم',{health:12,mood:7,cash:-30},'استعدت جزءاً من طاقتك.'],
-['تراجع مركزاً صحياً منخفض التكلفة',{health:15,cash:-70},'اطمأننت على صحتك وحصلت على نصائح مفيدة.'],
-['تواصل العمل وتؤجل الراحة',{cash:120,health:-12,mood:-5},'كسبت بعض المال لكن التعب ازداد.'],
-['تنظم يومك وتخفف المصروفات',{health:5,skill:2,cash:20},'بدأت توازن بين العمل والحياة.']]},
-{ id:'network',starts:['homeless','jobseeker','employee','craft','business','student','investor'],emoji:'☕',tag:'العلاقات',title:'دعوة للتعارف',text:'دعاك أحد معارفك إلى لقاء يجمع أشخاصاً من مجالات مختلفة. قد تتعرف على صديق أو شريك أو فرصة جديدة.',opts:[
-['تحضر وتستمع للآخرين',{reputation:7,mood:6,skill:2},'تعرفت على شخص يعمل في مجال قريب من اهتماماتك.'],
-['تقدم نفسك وتشرح طموحك',{reputation:10,mood:3},'لفت انتباه الحاضرين وطلب أحدهم التواصل معك.'],
-['تعتذر وتستغل الوقت في العمل',{cash:90,health:-2},'أنجزت عملاً إضافياً لكنك فوّت اللقاء.'],
-['تدعو شخصاً تعرفه للانضمام إليك',{mood:7,reputation:4},'تقوت علاقتكما وبدأتما تتبادلان الدعم.']]},
-{ id:'family',starts:['homeless','jobseeker','employee','craft','business','student','investor'],emoji:'🏡',tag:'الحياة الشخصية',title:'شخص مقرّب يحتاج دعمك',text:'أخبرك شخص مقرّب أنه يمر بظرف صعب ويحتاج إلى وقتك أو مساعدة بسيطة. كيف توازن بين ظروفه وظروفك؟',opts:[
-['تقدم المساعدة ضمن قدرتك',{mood:8,reputation:4,cash:-100},'قدمت ما تستطيع دون أن تعرض أساسياتك للخطر.'],
-['تستمع إليه وتساعده في إيجاد حل',{mood:10,skill:2},'شعر أنك تقف بجانبه، ووجدتما خطوة عملية.'],
-['توضح أنك غير قادر حالياً',{mood:-1,reputation:1},'شرحت ظروفك بصدق وحافظت على حدودك.'],
-['تؤجل التزاماتك لتكون معه',{mood:9,health:-4,cash:-40},'كان وجودك مهماً له، لكنك تحتاج لاحقاً إلى ترتيب أمورك.']]},
-{ id:'debt',starts:['homeless','jobseeker','employee','craft','business','student','investor'],emoji:'🧾',tag:'إدارة المال',title:'فاتورة غير متوقعة',text:'ظهرت مصاريف لم تكن في الحسبان. يمكنك الدفع فوراً أو التفاوض أو البحث عن دخل إضافي.',opts:[
-['تدفع من مدخراتك',{cash:-220,mood:2},'أنهيت الالتزام دون ديون إضافية.'],
-['تتفاوض على تقسيط المبلغ',{debt:120,skill:2},'حصلت على مهلة، لكن عليك متابعة الأقساط.'],
-['تبحث عن عمل إضافي',{cash:160,health:-3,skill:1},'غطيت جزءاً من المصروف بجهد إضافي.'],
-['تراجع ميزانيتك وتؤجل غير الضروري',{cash:40,skill:4},'قللت المصاريف وأعدت ترتيب أولوياتك.']]},
-{ id:'chance',starts:['homeless','jobseeker','employee','craft','business','student','investor'],emoji:'💡',tag:'فرصة غير متوقعة',title:'فكرة قد تغير مسارك',text:'لاحظت مشكلة متكررة حولك، ويبدو أن الناس مستعدون للدفع مقابل حل بسيط لها. هل تحول الملاحظة إلى فرصة؟',opts:[
-['تختبر الفكرة بأقل تكلفة',{skill:7,cash:-90,reputation:3},'جربت نموذجاً بسيطاً وجمعت آراء أول العملاء.'],
-['تبحث عن شريك يكمل مهاراتك',{reputation:6,mood:4},'بدأت نقاشاً مع شخص يمتلك خبرة مكملة.'],
-['تؤجل حتى تجمع معلومات أكثر',{skill:4},'تعلمت عن السوق قبل الالتزام.'],
-['تبدأ فوراً على نطاق واسع',{cash:-600,debt:200,assets:300},'بدأت بقوة، لكنك تحملت تكاليف ومخاطر كبيرة.']]}
- ,
-{ id:'oddjob',starts:['homeless','jobseeker'],emoji:'🧹',tag:'أول دخل',title:'عمل مؤقت في الصباح',text:'وجدت عملاً مؤقتاً في تحميل البضائع وتنظيف المكان. صاحب العمل لا يعرفك بعد، وهذه فرصتك لتثبت التزامك. ماذا تفعل؟',opts:[
-['تنجز العمل بإتقان وتطلب فرصة مستمرة',{cash:110,skill:3,reputation:7},'لاحظ صاحب العمل جديتك، وعرض عليك العودة عند وجود عمل.'],
-['تطلب أجرك كاملاً قبل المغادرة',{cash:80,reputation:2},'استلمت أجرك المتفق عليه وحافظت على حقك.'],
-['تتعلم طريقة أسرع وأكثر أماناً',{skill:6,health:2},'اكتسبت خبرة عملية ستفيدك في أعمال قادمة.'],
-['تستخدم جزءاً من الأجر لتأمين احتياج أساسي',{cash:35,mood:5,health:3},'وفرت لنفسك طعاماً واحتياجاً ضرورياً لبقية اليوم.']]},
-{ id:'training',starts:['homeless','jobseeker','craft','student'],emoji:'🧰',tag:'بناء المهارة',title:'باب لتعلم مهنة',text:'أمامك فرصة لتعلم مهارة عملية من شخص خبير. لن تصبح محترفاً في يوم واحد، لكن البداية قد تفتح لك دخلاً أفضل.',opts:[
-['تلتزم بالتدريب عدة أسابيع',{skill:10,health:-2,mood:3},'أنهيت مرحلة تدريب أولى وأصبحت قادراً على تنفيذ مهام بسيطة.'],
-['تتفق على تدريب مقابل العمل',{skill:6,cash:45,reputation:3},'تعلمت وأخذت مقابلاً بسيطاً عن الأعمال التي أنجزتها.'],
-['تبحث عن دورة مجانية مناسبة',{skill:5,cash:-10},'وجدت مسار تعلم مجاني وبدأت تطبيق أول درس.'],
-['تؤجل التدريب حتى تستقر ظروفك',{mood:2},'احتفظت بوقتك الآن، لكن اكتساب المهارة تأجل.']]},
-{ id:'job_offer',starts:['homeless','jobseeker','employee'],emoji:'📄',tag:'تطور مهني',title:'عرض عمل بشروط واضحة',text:'تواصل معك صاحب عمل بعد أن سمع عن جديتك. العرض يتضمن أجراً ثابتاً، لكنه يحتاج إلى التزام ومواعيد دقيقة.',opts:[
-['تقبل الوظيفة وتلتزم بالمواعيد',{cash:260,skill:3,reputation:7},'بدأت عملاً منتظماً، وأصبحت لديك فرصة لبناء سجل مهني.'],
-['تتفاوض على ساعات تناسب ظروفك',{cash:170,reputation:5,mood:3},'اتفقتما على بداية مرنة مع مراجعة الأداء لاحقاً.'],
-['تطلب معرفة المهام والحقوق كتابةً',{skill:2,reputation:4},'وضحت التوقعات قبل البدء وتجنبت سوء الفهم.'],
-['ترفض لأن المجال لا يناسب هدفك',{mood:2,skill:2},'اخترت ألا تتسرع، وستبحث عن عمل أقرب لطموحك.']]},
-{ id:'customers',starts:['business','craft'],emoji:'🛍️',tag:'توسيع العملاء',title:'عميل يريد التعامل باستمرار',text:'أحد العملاء أعجب بجودة عملك، وعرض أن يطلب منك بشكل دوري. هذا قد يمنحك دخلاً ثابتاً، لكنه يحتاج إلى تنظيم والتزام.',opts:[
-['تقبل بعقد واضح وجدول تسليم',{cash:380,reputation:8,skill:3},'بدأت علاقة تجارية متكررة، وأصبحت توقعات الطرفين أوضح.'],
-['تقدم عينة صغيرة قبل الاتفاق',{cash:90,reputation:5,skill:4},'اختبر العميل جودة عملك ووافق على تجربة محدودة.'],
-['تطلب دفعة مقدمة لتغطية التكاليف',{cash:160,reputation:3},'حصلت على دفعة تقلل الضغط على سيولتك.'],
-['تعتذر حتى لا تتعهد بأكثر من طاقتك',{mood:2,health:2},'حافظت على جودة عملك وتجنبت التزاماً قد يرهقك.']]},
-{ id:'project',starts:['student','craft','jobseeker'],emoji:'🧪',tag:'تجربة عملية',title:'مشروع صغير يثبت قدراتك',text:'اقترح عليك مدرب أو معلم تنفيذ مشروع بسيط يعرض مهاراتك للناس. نجاحه قد يجلب لك عملاً أو فرصة تدريب.',opts:[
-['تنفذ المشروع وتنشر نتيجته',{skill:8,reputation:7,cash:-35},'أصبح لديك نموذج عملي تستطيع عرضه على أصحاب العمل والعملاء.'],
-['تعمل مع زميل لتقسيم المهام',{skill:5,reputation:5,mood:4},'أنجزتما المشروع وتعلمت التعاون وتقاسم المسؤولية.'],
-['تطلب ملاحظات خبير قبل الإكمال',{skill:6,reputation:3},'صححت أخطاء مبكرة ورفعت جودة العمل.'],
-['تختار مشروعاً أصغر يناسب وقتك',{skill:4,mood:3},'أنجزت خطوة واقعية بدلاً من التوقف أمام مشروع كبير.']]},
-{ id:'portfolio',starts:['investor','business'],emoji:'📊',tag:'قرار محسوب',title:'مراجعة الأرقام قبل التوسع',text:'أعددت ملخصاً للدخل والمصروفات والمخاطر. تظهر فرصة للنمو، لكن الأرقام تنبهك إلى نقاط تحتاج إلى معالجة.',opts:[
-['تتوسع تدريجياً من الأرباح',{assets:350,cash:-180,skill:5},'بدأت توسعاً محدوداً دون استنزاف كامل السيولة.'],
-['تحتفظ باحتياطي للطوارئ',{cash:120,skill:4,mood:3},'أصبحت أكثر استعداداً لمواجهة شهر ضعيف أو مصروف مفاجئ.'],
-['تستشير مختصاً قبل التوقيع',{skill:6,reputation:3,cash:-40},'حصلت على رأي مستقل كشف لك بعض المخاطر.'],
-['تؤجل التوسع حتى تتحسن المؤشرات',{mood:2,skill:3},'اخترت الانتظار بدلاً من المخاطرة في توقيت غير مناسب.']]},
-`+extraEvents+`\n];
-function setSelection(container,attr,value){document.querySelectorAll('#'+container+' .choice-card').forEach(b=>b.classList.toggle('selected',b.dataset[attr]===value))}
-$('genderChoices').addEventListener('click',e=>{let b=e.target.closest('button[data-gender]');if(!b)return;gender=b.dataset.gender;setSelection('genderChoices','gender',gender)});
-$('startChoices').addEventListener('click',e=>{let b=e.target.closest('button[data-start]');if(!b)return;start=b.dataset.start;setSelection('startChoices','start',start);let needs=!!specialties[start];$('specialtyField').classList.toggle('hidden',!needs);$('specialtyLabel').textContent=start==='craft'?'اختر حرفتك':start==='business'?'اختر مشروعك':start==='student'?'اختر مجال دراستك':'اختر مجال الاستثمار';$('specialty').innerHTML=(specialties[start]||[]).map(x=>'<option>'+x+'</option>').join('')});
-function money(n){return Math.round(n).toLocaleString('en-US')+' ر.س'}
-function net(){return state.cash+state.assets-state.debt}
-function save(){if(state)localStorage.setItem('rihlaMillionSave',JSON.stringify({state,used}))}
-function load(){try{let x=JSON.parse(localStorage.getItem('rihlaMillionSave'));if(x&&x.state){state=x.state;used=x.used||[];state.month=state.month||1;state.flags=state.flags||{};state.pendingEvents=state.pendingEvents||[];state.history=state.history||[];state.relationships=state.relationships||0;state.employment=!!state.employment||state.start==='employee';state.recurringCustomer=!!state.recurringCustomer;state.trained=!!state.trained;return true}}catch(e){}return false}
-function begin(){let name=$('playerName').value.trim();if(!name){$('playerName').focus();return}let base=starts[start];state={name,gender,start,specialty:specialties[start]?$('specialty').value:'',day:1,month:1,cash:base.cash,health:base.health,mood:base.mood,skill:base.skill,reputation:base.reputation,debt:base.debt,assets:base.assets,job:base.job,housing:base.housing,eventsDone:0,relationships:0,employment:start==='employee',recurringCustomer:false,trained:false,flags:{},pendingEvents:[],history:[],lastEventId:null,nextEventId:{homeless:'social_aid',jobseeker:'interview',employee:'employee',craft:'craft',business:'business',student:'study',investor:'invest'}[start]};used=[];if(start==='homeless')state.housing='لا يوجد';$('setup').classList.add('hidden');$('ending').classList.add('hidden');$('game').classList.remove('hidden');nextEvent();save()}
-const decisionRoutes={
-street:['shelter','oddjob','health','network'],
-shelter:['training','oddjob','health','network'],
-interview:['job_offer','training','debt','health'],
-study:['project','training','health','network'],
-employee:['job_offer','network','debt','health'],
-craft:['customers','training','debt','health'],
-business:['customers','portfolio','network','health'],
-invest:['portfolio','network','debt','health'],
-oddjob:['job_offer','training','health','network'],
-training:['project','job_offer','network','health'],
-job_offer:['training','network','debt','chance'],
-customers:['portfolio','training','network','debt'],
-project:['job_offer','customers','training','network'],
-portfolio:['customers','chance','debt','network'],
-health:['debt','network','family','chance'],
-network:['chance','family','health','debt'],
-family:['network','debt','health','chance'],
-debt:['chance','network','health','family'],
-chance:['network','health','debt','family']
-};
-const eventDays={street:1,shelter:1,interview:2,study:2,employee:5,craft:2,business:3,invest:3,health:1,network:1,family:1,debt:2,chance:2,oddjob:1,training:7,job_offer:2,customers:3,project:5,portfolio:3,career_review:1,client_review:1,recovery:2};
-function chooseEvent(){
- const eligible=id=>events.find(e=>e.id===id&&e.starts.includes(state.start));
- state.pendingEvents=state.pendingEvents||[];
- const due=state.pendingEvents.findIndex(p=>p.day<=state.day);
- if(due>=0){const p=state.pendingEvents.splice(due,1)[0];const ev=eligible(p.id);if(ev){if(!['health','network','family','debt','chance'].includes(ev.id)&&!used.includes(ev.id))used.push(ev.id);state.lastEventId=ev.id;return ev;}}
- let target=state.nextEventId;
- state.nextEventId=null;
- if(target&&eligible(target)&&(!used.includes(target)||['health','network','family','debt','chance'].includes(target))){
-  if(!['health','network','family','debt','chance'].includes(target))used.push(target);
-  state.lastEventId=target;
-  return eligible(target);
- }
- const recurring=['health','network','family','debt','chance'];
- let pool=events.filter(e=>e.starts.includes(state.start)&&!used.includes(e.id)&&!recurring.includes(e.id));
- if(pool.length){const next=pool[0];used.push(next.id);state.lastEventId=next.id;return next;}
- const repeatPool=events.filter(e=>e.starts.includes(state.start));
- const next=repeatPool.find(e=>e.id!==state.lastEventId)||repeatPool[0];
- state.lastEventId=next?next.id:null;
- return next;
-}
-function nextEvent(){if(state.health<=0){state.health=1;state.mood=Math.max(0,state.mood-8);state.cash=Math.max(0,state.cash-80);state.flags.recoveryNeeded=true;schedule('recovery',0);}current=chooseEvent();$('feedback').classList.add('hidden');$('afterActions').classList.add('hidden');$('options').classList.remove('hidden');$('scene').textContent=current.emoji;$('eventTag').textContent=current.tag;$('eventTitle').textContent=current.title;$('eventText').textContent=current.text;$('options').innerHTML='';current.opts.forEach((o,i)=>{let b=document.createElement('button');b.className='option';b.innerHTML='<em>'+(i+1)+'</em>'+o[0];b.onclick=()=>pick(i);$('options').appendChild(b)});render()}
-function schedule(id,days){state.pendingEvents=state.pendingEvents||[];state.pendingEvents.push({id,day:state.day+days});}
-function advanceTime(days){for(let d=0;d<days;d++){state.day++;if((state.day-1)%30===0){state.month=(state.month||1)+1;monthlyEconomy();}}}
-function monthlyEconomy(){let income=0,expense=0;const employed=state.employment||['employee','investor'].includes(state.start);if(employed)income=state.start==='investor'?2600:state.skill>=50?4600:state.start==='employee'?4200:3000;else if(state.start==='craft')income=state.recurringCustomer?2300:900;else if(state.start==='business')income=state.recurringCustomer?3300:1900;else if(state.start==='student'&&state.flags.partTime)income=650;expense=state.housing==='لا يوجد'?250:state.housing==='سكن مؤقت'?700:state.housing==='مع الأسرة'?350:state.housing==='مستقر'?1500:1150;const interest=state.debt>0?Math.ceil(state.debt*.01):0;state.debt+=interest;const balance=income-expense-interest;if(balance>=0){state.cash+=balance;state.mood=Math.min(100,state.mood+2);}else{const shortfall=-balance;const paid=Math.min(state.cash,shortfall);state.cash-=paid;const unpaid=shortfall-paid;state.health=Math.max(0,state.health-(unpaid>0?3:1));state.mood=Math.max(0,state.mood-(unpaid>0?4:2));}if(state.start==='business'&&state.flags.businessCare)state.assets+=100;state.lastMonth={income,expense,interest};}
-function applyStoryConsequences(id,i,result){state.flags=state.flags||{};state.history=state.history||[];state.history.push({day:state.day,event:id,choice:i});if(id==='street'){if(i===0)state.flags.safeShelter=true;if(i===1)state.flags.firstWork=true;}if(id==='shelter'&&i===0){state.trained=true;}if(id==='interview'&&(i===0||i===1||i===3)){state.flags.interviewPassed=true;}if(id==='job_offer'&&(i===0||i===1)){state.employment=true;state.job='موظف';state.flags.stableJob=true;state.reputation+=2;schedule('career_review',30)}if(id==='training'&&(i===0||i===1||i===2)){state.trained=true;}if(id==='customers'&&i===0){state.recurringCustomer=true;state.flags.businessCare=true;schedule('client_review',30)}if(id==='business'&&i===0){state.flags.businessCare=true;}if(id==='study'&&i===1){state.flags.partTime=true}if(id==='invest'&&i===1){state.flags.testInvestment=true;}if(id==='portfolio'&&i===0){state.flags.businessCare=true;schedule('client_review',30)}if(id==='network'&&(i===0||i===1||i===3)){state.relationships=(state.relationships||0)+1;state.reputation+=1;}if(id==='family'&&(i===0||i===1||i===3)){state.relationships=(state.relationships||0)+1;}if(id==='health'&&i===2&&state.health<35){schedule('recovery',3)}if(id==='debt'&&i===1){state.flags.paymentPlan=true;}if(id==='project'&&i===0){state.flags.portfolioReady=true;state.reputation+=2;}if(id==='oddjob'&&i===0){state.flags.firstWork=true;}}
-function pick(i){let [label,change,result]=current.opts[i];state.nextEventId=(decisionRoutes[current.id]||['health','network','chance','debt'])[i]||'health';Object.entries(change).forEach(([k,v])=>{if(k in state)state[k]+=v});state.cash=Math.max(0,state.cash);state.health=Math.max(0,Math.min(100,state.health));state.mood=Math.max(0,Math.min(100,state.mood));state.skill=Math.max(0,state.skill);state.reputation=Math.max(0,state.reputation);state.debt=Math.max(0,state.debt);state.assets=Math.max(0,state.assets);state.eventsDone++;const previousMonth=state.month||1;advanceTime(eventDays[current.id]||1);if((state.month||1)>previousMonth&&state.lastMonth){result+=' ملخص الشهر: دخل '+money(state.lastMonth.income)+'، مصروفات '+money(state.lastMonth.expense)+'، وفوائد ديون '+money(state.lastMonth.interest||0)+'.';}applyStoryConsequences(current.id,i,result);if(!used.includes(current.id)&&!['health','network','family','debt','chance'].includes(current.id))used.push(current.id);
-if(state.cash>=2500&&state.housing==='لا يوجد'){state.housing='سكن مشترك';state.cash-=500;result+=' استطعت تأمين سكن مشترك.'}if(state.cash>=4500&&state.housing==='سكن مؤقت'){state.housing='إيجار';state.cash-=900;result+=' انتقلت إلى سكن أكثر استقراراً.'}if(state.skill>=50&&state.job==='عامل ماهر'){state.employment=true;}
-if(state.skill>=50&&(state.job==='باحث عن عمل'||state.job==='لا يوجد')){state.job='عامل ماهر';state.employment=true;state.cash+=120;result+=' مهارتك الجديدة ساعدتك في الحصول على عمل.'}
-if(state.reputation>=35&&state.start!=='student'){state.job=state.start==='business'?'صاحب مشروع معروف':state.job==='لا يوجد'?'عامل موثوق':state.job}
-$('options').classList.add('hidden');$('feedback').classList.remove('hidden');$('feedback').innerHTML='<b>اخترت: '+label+'</b><br>'+result+'<br><span style="color:#e9bd62">أثّر قرارك في مسار حياتك، وستظهر نتائج بعض القرارات لاحقاً.</span>';$('afterActions').classList.remove('hidden');render();save();if(state.health<=0){$('feedback').innerHTML+=' صحتك في وضع حرج؛ في الخطوة القادمة ستحتاج إلى طلب المساعدة أو التعافي.'}}
-function render(){if(!state)return;$('dayLabel').textContent='اليوم '+state.day+' · الشهر '+(state.month||1)+' · '+state.name;$('stageLabel').textContent=state.job+' · '+state.housing+(state.specialty?' · '+state.specialty:'');$('stats').innerHTML=[['السيولة',money(state.cash)],['الصحة',state.health+'/100'],['المعنويات',state.mood+'/100'],['المهارة',state.skill],['السمعة',state.reputation],['الديون',money(state.debt)],['الأصول',money(state.assets)],['العلاقات',state.relationships||0],['الثروة الصافية',money(net())]].map(x=>'<div class="stat"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('');let currentWealth=Math.max(0,net());let milestone=Math.floor(currentWealth/1000000)+1;let pct=(currentWealth%1000000)/1000000*100;$('wealthBar').style.width=Math.max(2,pct)+'%';$('wealthText').textContent=money(net())+' · المحطة '+milestone}
-$('startBtn').onclick=begin;$('continueBtn').onclick=nextEvent;$('saveBtn').onclick=()=>{save();$('saveBtn').textContent='تم الحفظ ✓'};$('saveNowBtn').onclick=()=>{save();$('saveNowBtn').textContent='تم الحفظ ✓';setTimeout(()=>$('saveNowBtn').textContent='حفظ التقدم',1500)};$('restartBtn').onclick=()=>{if(confirm('بدء رحلة جديدة؟ سيتم استبدال التقدم المحفوظ.')){localStorage.removeItem('rihlaMillionSave');state=null;$('game').classList.add('hidden');$('setup').classList.remove('hidden')}};$('newLifeBtn').onclick=()=>{$('ending').classList.add('hidden');$('setup').classList.remove('hidden')};
-if(load()){$('setup').classList.add('hidden');$('game').classList.remove('hidden');nextEvent();$('feedback').classList.remove('hidden');$('feedback').textContent='تم استرجاع رحلتك السابقة تلقائياً.';$('options').classList.add('hidden');$('afterActions').classList.remove('hidden')}
-</script><script src="life-paths.js"></script><script src="local-card-engine.js"></script></body></html>
+<body>
+  <main class="app-shell">
+    <header class="top">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div><p class="eyebrow">قصة تفاعلية</p><h1>من الشارع إلى المليون</h1><p class="subtitle">كل قرار يفتح لك طريقاً جديداً</p></div>
+    </header>
+    <section id="stats" class="stats" aria-label="مؤشرات اللاعب"></section>
+    <section id="game" class="story-card" aria-live="polite">
+      <div id="stageMeta" class="stage-meta"></div>
+      <h2 id="stageTitle">رحلتك تبدأ الآن</h2>
+      <p id="storyText">...</p>
+      <div id="choices" class="choices"></div>
+      <p id="saveNote" class="save-note">يُحفظ تقدمك تلقائياً على هذا الجهاز</p>
+    </section>
+    <section id="ending" class="ending hidden" aria-live="polite"></section>
+    <footer><span>تجربة مجانية · تعمل دون اتصال بعد أول زيارة</span><button id="installBtn" class="install-btn hidden" type="button">تثبيت اللعبة</button></footer>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>
