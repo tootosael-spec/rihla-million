@@ -126,9 +126,42 @@ function net(){return state.cash+state.assets-state.debt}
 function save(){if(state)localStorage.setItem('rihlaMillionSave',JSON.stringify({state,used}))}
 function load(){try{let x=JSON.parse(localStorage.getItem('rihlaMillionSave'));if(x&&x.state){state=x.state;used=x.used||[];return true}}catch(e){}return false}
 function begin(){let name=$('playerName').value.trim();if(!name){$('playerName').focus();return}let base=starts[start];state={name,gender,start,specialty:specialties[start]?$('specialty').value:'',day:1,cash:base.cash,health:base.health,mood:base.mood,skill:base.skill,reputation:base.reputation,debt:base.debt,assets:base.assets,job:base.job,housing:base.housing,eventsDone:0,relationships:0};used=[];if(start==='homeless')state.housing='لا يوجد';$('setup').classList.add('hidden');$('ending').classList.add('hidden');$('game').classList.remove('hidden');nextEvent();save()}
-function chooseEvent(){let pool=events.filter(e=>e.starts.includes(state.start)&&!used.includes(e.id));if(!pool.length){used=used.filter(id=>id==='street'||id==='shelter');pool=events.filter(e=>e.starts.includes(state.start)&&!used.includes(e.id))}if(state.eventsDone>2&&Math.random()<.24){let dynamic=events.filter(e=>['health','network','family','debt','chance'].includes(e.id)&&!used.includes(e.id));if(dynamic.length)pool=dynamic}if(!pool.length)pool=events.filter(e=>e.starts.includes(state.start));return pool[Math.floor(Math.random()*pool.length)]}
+const decisionRoutes={
+street:['shelter','interview','health','network'],
+shelter:['craft','interview','health','debt'],
+interview:['craft','network','debt','chance'],
+study:['chance','network','health','family'],
+employee:['chance','network','debt','health'],
+craft:['business','chance','network','debt'],
+business:['invest','chance','debt','network'],
+invest:['business','chance','network','debt'],
+health:['debt','network','family','chance'],
+network:['interview','chance','family','health'],
+family:['network','debt','health','chance'],
+debt:['chance','network','health','family'],
+chance:['craft','business','invest','network']
+};
+const eventDays={street:1,shelter:1,interview:2,study:2,employee:5,craft:2,business:3,invest:3,health:1,network:1,family:1,debt:2,chance:2};
+function chooseEvent(){
+ const eligible=id=>events.find(e=>e.id===id&&e.starts.includes(state.start));
+ let target=state.nextEventId;
+ state.nextEventId=null;
+ if(target&&eligible(target)&&(!used.includes(target)||['health','network','family','debt','chance'].includes(target))){
+  if(!['health','network','family','debt','chance'].includes(target))used.push(target);
+  return eligible(target);
+ }
+ let pool=events.filter(e=>e.starts.includes(state.start)&&!used.includes(e.id));
+ if(!pool.length){
+  used=used.filter(id=>!['health','network','family','debt','chance'].includes(id));
+  pool=events.filter(e=>e.starts.includes(state.start)&&!used.includes(e.id));
+ }
+ if(!pool.length)pool=events.filter(e=>e.starts.includes(state.start));
+ const next=pool.find(e=>['health','network','family','debt','chance'].includes(e.id))||pool[0];
+ if(!used.includes(next.id)&&!['health','network','family','debt','chance'].includes(next.id))used.push(next.id);
+ return next;
+}
 function nextEvent(){if(net()>=1000000){finish(true);return}current=chooseEvent();$('feedback').classList.add('hidden');$('afterActions').classList.add('hidden');$('options').classList.remove('hidden');$('scene').textContent=current.emoji;$('eventTag').textContent=current.tag;$('eventTitle').textContent=current.title;$('eventText').textContent=current.text;$('options').innerHTML='';current.opts.forEach((o,i)=>{let b=document.createElement('button');b.className='option';b.innerHTML='<em>'+(i+1)+'</em>'+o[0];b.onclick=()=>pick(i);$('options').appendChild(b)});render()}
-function pick(i){let [label,change,result]=current.opts[i];Object.entries(change).forEach(([k,v])=>{if(k in state)state[k]+=v});state.cash=Math.max(0,state.cash);state.health=Math.max(0,Math.min(100,state.health));state.mood=Math.max(0,Math.min(100,state.mood));state.skill=Math.max(0,state.skill);state.reputation=Math.max(0,state.reputation);state.debt=Math.max(0,state.debt);state.assets=Math.max(0,state.assets);state.eventsDone++;state.day+=Math.floor(Math.random()*3)+1;used.push(current.id);
+function pick(i){let [label,change,result]=current.opts[i];state.nextEventId=(decisionRoutes[current.id]||['health','network','chance','debt'])[i]||'health';Object.entries(change).forEach(([k,v])=>{if(k in state)state[k]+=v});state.cash=Math.max(0,state.cash);state.health=Math.max(0,Math.min(100,state.health));state.mood=Math.max(0,Math.min(100,state.mood));state.skill=Math.max(0,state.skill);state.reputation=Math.max(0,state.reputation);state.debt=Math.max(0,state.debt);state.assets=Math.max(0,state.assets);state.eventsDone++;state.day+=eventDays[current.id]||1;if(!used.includes(current.id)&&!['health','network','family','debt','chance'].includes(current.id))used.push(current.id);
 if(state.cash>=2500&&state.housing==='لا يوجد'){state.housing='سكن مشترك';state.cash-=500;result+=' استطعت تأمين سكن مشترك.'}
 if(state.skill>=50&&state.job==='باحث عن عمل'){state.job='عامل ماهر';state.cash+=120;result+=' مهارتك الجديدة ساعدتك في الحصول على عمل.'}
 if(state.reputation>=35&&state.start!=='student'){state.job=state.start==='business'?'صاحب مشروع معروف':state.job==='لا يوجد'?'عامل موثوق':state.job}
