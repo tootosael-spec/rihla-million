@@ -1,0 +1,176 @@
+{
+  "start": {
+    "stage": 1,
+    "title": "ليلة بلا عنوان",
+    "text": "تجلس قرب محطة الحافلات بعد يوم طويل. حقيبتك الصغيرة هي كل ما تملك، وفي جيبك لا يوجد ما يكفي لاستئجار غرفة. يمر الناس من حولك، لكن أمامك ما زالت فرص صغيرة لتغيير مسارك. كيف ستبدأ صباحك؟",
+    "choices": [
+      {"text":"تتوجه إلى مركز اجتماعي لطلب مساعدة غذائية ومأوى","next":"aid_center","effects":{"money":0,"reputation":2,"relationships":1,"mentalHealth":5}},
+      {"text":"تبحث عن عمل يومي في السوق قبل أن يشتد الحر","next":"day_work","effects":{"money":0,"reputation":1,"relationships":0,"mentalHealth":-2}},
+      {"text":"تسأل صاحب متجر قريب إن كان يعرف فرصة عمل","next":"shop_contact","effects":{"money":0,"reputation":2,"relationships":2,"mentalHealth":1}},
+      {"text":"تجلس في مكان عام آمن وترتب خطة للبحث عن عمل","next":"plan_day","effects":{"money":0,"reputation":0,"relationships":0,"mentalHealth":3}}
+    ]
+  },
+  "aid_center": {
+    "stage": 2,
+    "title": "باب المساعدة",
+    "text": "استقبلك موظف المركز بهدوء. شرح لك أن المساعدة الغذائية متاحة اليوم، وأن هناك قائمة انتظار للمبيت، كما يمكنه توجيهك إلى ورش توظيف مجانية. يسألك: ما الأولوية التي تريد العمل عليها الآن؟",
+    "choices": [
+      {"text":"تأخذ سلة غذائية وتطلب التسجيل في قائمة المأوى","next":"daily_choice","effects":{"money":0,"reputation":2,"relationships":2,"mentalHealth":8}},
+      {"text":"تطلب إحالة مباشرة إلى ورشة توظيف","next":"job_path","effects":{"money":0,"reputation":3,"relationships":1,"mentalHealth":3}},
+      {"text":"تتطوع ساعتين مقابل وجبة وتوصية","next":"daily_choice","effects":{"money":0,"reputation":5,"relationships":3,"mentalHealth":2}},
+      {"text":"تسأل عن تدريب مهني مجاني قصير","next":"training_path","effects":{"money":0,"reputation":2,"relationships":1,"mentalHealth":4}}
+    ]
+  },
+  "day_work": {
+    "stage": 2,
+    "title": "فرصة بأجر يومي",
+    "text": "في السوق، يبحث تاجر خضار عن شخص يساعده في ترتيب الصناديق وتنظيف المساحة بعد البيع. يعرض أجراً قدره 70 ريالاً في نهاية اليوم. العمل متعب، لكنه واضح ومحدد.",
+    "choices": [
+      {"text":"تقبل العمل وتتفق على استلام الأجر كاملاً اليوم","next":"daily_choice","effects":{"money":70,"reputation":3,"relationships":1,"mentalHealth":1}},
+      {"text":"تطلب 90 ريالاً مقابل تمديد ساعات العمل","next":"daily_choice","effects":{"money":85,"reputation":1,"relationships":0,"mentalHealth":-3}},
+      {"text":"تقبل نصف يوم لتترك وقتاً للبحث عن مأوى","next":"daily_choice","effects":{"money":40,"reputation":2,"relationships":0,"mentalHealth":2}},
+      {"text":"تعتذر وتسأل التاجر عن عمل يتطلب مهارة تتعلمها","next":"training_path","effects":{"money":0,"reputation":1,"relationships":1,"mentalHealth":1}}
+    ]
+  },
+  "shop_contact": {
+    "stage": 2,
+    "title": "معرفة قد تفتح باباً",
+    "text": "يستمع صاحب المتجر إلى قصتك، ثم يخبرك أن مستودعاً قريباً يحتاج إلى عامل ترتيب بضائع. لا يستطيع ضمان الوظيفة، لكنه يعرض أن يتصل بالمسؤول أمامك.",
+    "choices": [
+      {"text":"تطلب منه الاتصال الآن وتذهب للمقابلة","next":"job_path","effects":{"money":0,"reputation":3,"relationships":3,"mentalHealth":3}},
+      {"text":"تطلب فرصة تجربة ليوم واحد","next":"daily_choice","effects":{"money":50,"reputation":2,"relationships":2,"mentalHealth":1}},
+      {"text":"تعرض المساعدة في المتجر مقابل توصية مكتوبة","next":"daily_choice","effects":{"money":20,"reputation":4,"relationships":3,"mentalHealth":2}},
+      {"text":"تشكره وتطلب عنوان ورشة تدريب مجانية","next":"training_path","effects":{"money":0,"reputation":1,"relationships":1,"mentalHealth":2}}
+    ]
+  },
+  "plan_day": {
+    "stage": 2,
+    "title": "خطة صغيرة",
+    "text": "تكتب على ورقة ثلاثة أهداف: وجبة اليوم، مكان آمن للمبيت، وفرصة دخل. قربك من مركز الخدمات والسوق يمنحك أكثر من احتمال، لكن عليك اختيار الخطوة الأولى.",
+    "choices": [
+      {"text":"تبدأ بتأمين وجبة ومكان للمبيت","next":"daily_choice","effects":{"money":0,"reputation":1,"relationships":1,"mentalHealth":6}},
+      {"text":"تبحث عن عمل فوري في السوق","next":"day_work","effects":{"money":0,"reputation":1,"relationships":0,"mentalHealth":-1}},
+      {"text":"تذهب إلى مكتب التوظيف المجاني","next":"job_path","effects":{"money":0,"reputation":2,"relationships":1,"mentalHealth":2}},
+      {"text":"تسجل في تدريب مهني قصير","next":"training_path","effects":{"money":0,"reputation":2,"relationships":1,"mentalHealth":3}}
+    ]
+  },
+  "daily_choice": {
+    "stage": 3,
+    "title": "خطوة نحو الاستقرار",
+    "text": "مرّت أيام قليلة. أصبح لديك قدر من الطعام أو دخل بسيط، وتعرفت على بعض الأشخاص الذين يمكن أن يساعدوك. أمامك فرصة لترتيب حياتك بدل الاكتفاء بتجاوز اليوم.",
+    "choices": [
+      {"text":"تبحث عن غرفة مشتركة قريبة من فرص العمل","next":"opportunity","effects":{"money":-35,"reputation":1,"relationships":1,"mentalHealth":7}},
+      {"text":"تواصل العمل اليومي وتدخر جزءاً من دخلك","next":"opportunity","effects":{"money":80,"reputation":2,"relationships":0,"mentalHealth":-2}},
+      {"text":"تطلب من المركز متابعة طلب السكن والتوظيف","next":"opportunity","effects":{"money":0,"reputation":2,"relationships":2,"mentalHealth":4}},
+      {"text":"تخصص وقتاً لبناء علاقة مع صاحب عمل موثوق","next":"opportunity","effects":{"money":0,"reputation":3,"relationships":4,"mentalHealth":2}}
+    ]
+  },
+  "job_path": {
+    "stage": 3,
+    "title": "مقابلة العمل",
+    "text": "يقابلك مشرف المستودع. يوضح أن البداية ستكون بترتيب المخزون وتحميل الطلبات، مع أجر أسبوعي إذا التزمت بالمواعيد وتعلمت إجراءات السلامة. يسألك عن استعدادك.",
+    "choices": [
+      {"text":"تقبل التجربة وتلتزم بتعليمات السلامة","next":"opportunity","effects":{"money":120,"reputation":5,"relationships":2,"mentalHealth":2}},
+      {"text":"تطلب توضيح ساعات العمل والأجر قبل الموافقة","next":"opportunity","effects":{"money":40,"reputation":4,"relationships":1,"mentalHealth":3}},
+      {"text":"تطلب أن تتعلم إدارة المخزون بجانب العمل","next":"training_path","effects":{"money":50,"reputation":4,"relationships":2,"mentalHealth":3}},
+      {"text":"ترفض العرض وتبحث عن مجال يناسب قدراتك","next":"opportunity","effects":{"money":0,"reputation":1,"relationships":0,"mentalHealth":1}}
+    ]
+  },
+  "training_path": {
+    "stage": 3,
+    "title": "مهارة تساوي فرصة",
+    "text": "في مركز التدريب المجتمعي، يعرض المدرب ورشة مجانية لأساسيات تنظيم المخزون وخدمة العملاء. لا تمنحك شهادة احترافية، لكنها بداية عملية يمكنك البناء عليها.",
+    "choices": [
+      {"text":"تحضر الورشة كاملة وتنجز التطبيق العملي","next":"opportunity","effects":{"money":0,"reputation":4,"relationships":2,"mentalHealth":5}},
+      {"text":"تطلب تدريباً عملياً في متجر قريب","next":"opportunity","effects":{"money":35,"reputation":3,"relationships":3,"mentalHealth":2}},
+      {"text":"تتعلم أساسيات استخدام الحاسب لإدارة الجداول","next":"opportunity","effects":{"money":0,"reputation":3,"relationships":1,"mentalHealth":4}},
+      {"text":"تؤجل التدريب وتعمل لتأمين احتياجاتك أولاً","next":"opportunity","effects":{"money":65,"reputation":1,"relationships":0,"mentalHealth":-1}}
+    ]
+  },
+  "opportunity": {
+    "stage": 4,
+    "title": "فرصة أكبر من يوم واحد",
+    "text": "بعد عدة خطوات، أصبحت لديك خبرة أولية واسم يعرفه بعض أصحاب العمل. يعرض عليك أحدهم فرصة مختلفة: وظيفة أكثر استقراراً، أو عمل مستقل صغير، أو الاستمرار في بناء مهارتك.",
+    "choices": [
+      {"text":"تقبل وظيفة ثابتة وتلتزم بخطة ادخار","next":"growth","effects":{"money":180,"reputation":5,"relationships":1,"mentalHealth":4}},
+      {"text":"تبدأ خدمة بسيطة لحسابك بأدوات مستعملة","next":"growth","effects":{"money":-60,"reputation":2,"relationships":2,"mentalHealth":1}},
+      {"text":"تطلب شراكة صغيرة مع شخص تثق به","next":"growth","effects":{"money":20,"reputation":3,"relationships":5,"mentalHealth":3}},
+      {"text":"تتخصص أكثر قبل تحمل مسؤولية أكبر","next":"growth","effects":{"money":0,"reputation":4,"relationships":1,"mentalHealth":5}}
+    ]
+  },
+  "growth": {
+    "stage": 5,
+    "title": "اختبار الاستمرار",
+    "text": "بدأت نتائج اختياراتك تظهر. لديك الآن سجل من التجارب والعلاقات والمهارات، لكن التقدم يحتاج إلى إدارة المال والوقت وعدم المخاطرة بكل ما تملك.",
+    "choices": [
+      {"text":"تستثمر جزءاً من المال في تطوير مهارتك أو أدواتك","next":"milestone","effects":{"money":-100,"reputation":4,"relationships":1,"mentalHealth":3}},
+      {"text":"تدخر وتبني صندوق طوارئ قبل التوسع","next":"milestone","effects":{"money":120,"reputation":2,"relationships":0,"mentalHealth":5}},
+      {"text":"توسع العمل بمساعدة شخص موثوق","next":"milestone","effects":{"money":90,"reputation":3,"relationships":4,"mentalHealth":1}},
+      {"text":"تختار عملاً أقل ضغطاً للحفاظ على صحتك النفسية","next":"milestone","effects":{"money":45,"reputation":2,"relationships":1,"mentalHealth":8}}
+    ]
+  },
+  "milestone": {
+    "stage": 6,
+    "title": "قرار يحدد المرحلة القادمة",
+    "text": "وصلت إلى نقطة تستطيع فيها مراجعة ما بنيته. ليس كل نجاح مالاً فقط؛ السمعة والعلاقات والقدرة على مواصلة الطريق لها وزنها أيضاً. اختر كيف تريد أن تتعامل مع مستقبلك.",
+    "choices": [
+      {"text":"تضع خطة توسع محسوبة وتبحث عن عملاء جدد","next":"final_check","effects":{"money":250,"reputation":6,"relationships":2,"mentalHealth":-1}},
+      {"text":"تحافظ على دخل ثابت وتقلل المخاطر","next":"final_check","effects":{"money":120,"reputation":3,"relationships":1,"mentalHealth":5}},
+      {"text":"تدخل شراكة بعد اتفاق واضح ومكتوب","next":"final_check","effects":{"money":180,"reputation":4,"relationships":5,"mentalHealth":2}},
+      {"text":"تعيد ترتيب حياتك وتصلح ما تضرر من علاقاتك وصحتك","next":"final_check","effects":{"money":40,"reputation":2,"relationships":4,"mentalHealth":10}}
+    ]
+  },
+  "final_check": {
+    "stage": 7,
+    "title": "حصاد القرارات",
+    "text": "تتوقف قليلاً وتنظر إلى الطريق الذي قطعته. أمامك نتائج تراكمت من اختياراتك: المال الذي جمعته، الثقة التي بنيتها، الأشخاص الذين ساندوك، وقدرتك على الصمود. لم يكن الطريق واحداً للجميع، والنتيجة الآن تعتمد على ما صنعت.",
+    "choices": [
+      {"text":"تراجع أموالك وتثبت ما حققته","next":"ending_router","effects":{"money":100,"reputation":2,"relationships":0,"mentalHealth":2}},
+      {"text":"تستعين بشبكة علاقاتك لفرصة أخيرة","next":"ending_router","effects":{"money":60,"reputation":2,"relationships":3,"mentalHealth":2}},
+      {"text":"تختار الاستقرار بدلاً من المخاطرة","next":"ending_router","effects":{"money":40,"reputation":1,"relationships":1,"mentalHealth":5}},
+      {"text":"تواجه ديونك أو التزاماتك وتغلق الملفات المفتوحة","next":"ending_router","effects":{"money":-30,"reputation":4,"relationships":1,"mentalHealth":4}}
+    ]
+  },
+  "ending_router": {
+    "stage": 8,
+    "title": "النتيجة",
+    "endingRouter": true,
+    "text": "تظهر نتيجة رحلتك بناءً على مجموع قراراتك ومؤشراتك.",
+    "choices": []
+  },
+  "ending_million": {
+    "ending": true,
+    "title": "الوصول إلى المليون",
+    "icon": "🏆",
+    "text": "لم يكن الوصول سهلاً. بنيت دخلك وسمعتك وعلاقاتك خطوة بعد خطوة، وتعلمت أن تحمي ما تكسبه قبل أن توسع طموحك. أصبحت ثروتك مليون ريال أو أكثر. هذا إنجاز كبير، لكنه بداية مسؤولية جديدة.",
+    "label": "نجاح كامل"
+  },
+  "ending_stable": {
+    "ending": true,
+    "title": "حياة مستقرة",
+    "icon": "🏡",
+    "text": "لم تصل إلى المليون، لكنك لم تعد أسير يومك. لديك مصدر دخل أو عمل مستقر، ومكان تعود إليه، وعلاقات تساعدك على مواصلة حياتك. هذا نجاح حقيقي يستحق التقدير.",
+    "label": "نجاح واستقرار"
+  },
+  "ending_simple": {
+    "ending": true,
+    "title": "بداية متواضعة",
+    "icon": "🌱",
+    "text": "ما زال الطريق أمامك طويلاً، لكنك اكتسبت عملاً أو مهارة أو علاقة نافعة. دخلك محدود، إلا أنك أصبحت تملك نقطة انطلاق أفضل من البداية. أحياناً يكون النجاح هو ألا تستسلم.",
+    "label": "نجاح جزئي"
+  },
+  "ending_street": {
+    "ending": true,
+    "title": "عودة إلى نقطة صعبة",
+    "icon": "🌧️",
+    "text": "لم تسر بعض الظروف كما أردت، وتراكمت عليك الصعوبات حتى فقدت استقرارك مؤقتاً. هذه ليست حكماً على قيمتك ولا نهاية حياتك؛ إنها نتيجة مرحلة قاسية، ويمكن أن تبدأ من جديد بخيارات مختلفة.",
+    "label": "تعثر"
+  },
+  "ending_legal": {
+    "ending": true,
+    "title": "عواقب قرار متسرع",
+    "icon": "⚖️",
+    "text": "أدى أحد القرارات أو الالتزامات غير المدروسة إلى مشكلة قانونية أو مالية عطلت تقدمك. عليك الآن طلب المشورة المناسبة وتسوية ما يمكن تسويته. الخطأ له عواقب، لكنه لا يلغي إمكانية الإصلاح.",
+    "label": "تعثر قانوني"
+  }
+}
