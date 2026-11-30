@@ -1,4 +1,4 @@
-const SAVE_KEY = "street-million-save-v1";
+const SAVE_KEY = "street-million-save-v2";
 let story = {};
 let state = null;
 let installPrompt = null;
