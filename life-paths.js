@@ -61,15 +61,5 @@
     if(id==='logistics_referral'&&i===0) state.flags.logisticsInterview=true;
   };
 
-  const originalBegin=begin;
-  $('startBtn').onclick=function(){
-    originalBegin();
-    if(state&&state.start==='homeless'){
-      state.pendingWage=state.pendingWage||0;
-      state.nextEventId='social_aid';
-      nextEvent();
-      save();
-    }
-  };
   if(state) state.pendingWage=state.pendingWage||0;
 })();
