@@ -52,7 +52,7 @@ function renderStats() {
     const value=key==="money"?moneyText(state.stats[key]):moneyText(state.stats[key]);
     return '<div class="stat"><span class="icon">'+icon+'</span><span><span class="label">'+label+'</span><strong>'+value+unit+'</strong></span></div>';
   }).join("");
-  const progress=Math.max(0,Math.min(1,(state.stats.money+100)/1200));
+  const progress=Math.max(0,Math.min(1,(state.stats.money+100)/1000000));
   const light= Math.round(20 + progress*16 + state.stats.mentalHealth*.12);
   document.body.style.background="radial-gradient(ellipse at 50% -10%, hsl("+Math.max(145,190-progress*45)+" 28% "+Math.min(38,light)+"%), #101b20 66%)";
 }
@@ -63,7 +63,7 @@ function renderNode() {
   if (node.ending) { showEnding(state.node); return; }
   $("game").classList.remove("hidden");
   $("ending").classList.add("hidden");
-  $("stageMeta").innerHTML='<span>المرحلة '+(node.stage||"—")+' من 8</span><span>رحلتك مستمرة</span>';
+  $("stageMeta").innerHTML='<span>المرحلة '+(node.stage||"—")+' من 16</span><span>رحلتك مستمرة</span>';
   $("stageTitle").textContent=node.title;
   $("storyText").textContent=node.text;
   $("choices").innerHTML="";
